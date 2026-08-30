@@ -132,3 +132,6 @@ vim.opt.confirm = true
 
 -- time outs
 vim.opt.ttimeoutlen = 1000
+
+-- for harpoon
+-- vim.opt.showtabline = 2

@@ -4,7 +4,15 @@ return {
     dependencies = { "nvim-lua/plenary.nvim" },
     config = function()
         local harpoon = require("harpoon")
-        harpoon:setup()
+
+        harpoon:setup({
+            settings = {
+                save_on_toggle = true,
+                sync_on_ui_close = true,
+            },
+        })
+
+        require("harpoon-tabline").setup()
 
         -- Add keymaps
         vim.keymap.set("n", "<leader>a", function()
@@ -29,5 +37,12 @@ return {
         vim.keymap.set("n", "<C-p>", function()
             harpoon:list():prev()
         end)
+
+        -- number jump
+        for i = 1, 4 do
+            vim.keymap.set("n", "<leader>" .. i, function()
+                harpoon:list():select(i)
+            end, { desc = "Harpoon file " .. i })
+        end
     end,
 }
