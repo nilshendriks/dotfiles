@@ -126,6 +126,9 @@ return {
                     filetypes = { "javascript", "typescript", "javascriptreact", "typescriptreact" },
                     settings = {
                         typescript = {
+                            suggestionActions = {
+                                enabled = false,
+                            },
                             inlayHints = {
                                 parameterNames = { enabled = "all" },
                                 parameterTypes = { enabled = true },
