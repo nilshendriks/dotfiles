@@ -4,6 +4,6 @@ Host github.com
   IdentityFile ~/.ssh/id_ed25519
 
 Host mini
-  HostName henk3ds-mac-mini.tail538fc5.ts.net
+  HostName henk3ds-mac-mini.tailddc0ad.ts.net
   User henk3d
   IdentityFile ~/.ssh/id_ed25519
