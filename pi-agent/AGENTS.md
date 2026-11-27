@@ -106,22 +106,6 @@ Do not infer the meaning of CLI output.
 
 If the output format or semantics are unclear, consult the CLI help or documentation before interpreting the results.
 
-## Task Management
-
-`tuxedo` is the authoritative task management system.
-
-For any request involving tasks or todos (create, list, update, complete, delete, prioritize, search, etc.), use the `tuxedo` CLI.
-
-If you are unsure which command or arguments to use, first consult the CLI help (for example `tuxedo --help` or `tuxedo <subcommand> --help`). Do not guess commands or inspect implementation files.
-
-`tuxedo` provides both an interactive TUI and a command-line interface. As an agent, always use the non-interactive CLI. Never launch the interactive interface.
-
-- All task management is handled with the `tuxedo` CLI.
-- When the user asks to create, update, complete, list, prioritize, or search todos, use `tuxedo`.
-- Do not maintain a separate in-memory task list when the information belongs in Tuxedo.
-- When the user asks to show todos, never show those with status `done`.
-- When showing a list of todos, start with those for today.
-
 ## Command Line Tools
 
 Prefer established CLI tools when appropriate, for example:

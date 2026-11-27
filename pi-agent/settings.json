@@ -2,19 +2,21 @@
   "packages": [
     "npm:pi-permission-system",
     "npm:@wierdbytes/pi-tokyo-night",
-    "npm:pi-lens",
     {
       "source": "npm:pi-lmstudio",
-      "extensions": [
-        "-extensions/pi-lmstudio/index.ts"
-      ]
+      "extensions": ["-extensions/pi-lmstudio/index.ts"]
     },
-    "npm:pi-web-access"
+    "npm:pi-web-access",
+    "npm:pi-ollama"
   ],
-  "lastChangelogVersion": "0.84.4",
-  "defaultProvider": "lmstudio",
-  "defaultModel": "qwen/qwen3.5-9b",
+  "lastChangelogVersion": "0.85.1",
+  "defaultProvider": "mlx",
+  "defaultModel": "default_model",
   "defaultThinkingLevel": "off",
   "hideThinkingBlock": true,
-  "theme": "tokyo-night-moon"
+  "theme": "tokyo-night-moon",
+  "modelThinkingLevels": {
+    "ollama/qwen3.5:9b": "off",
+    "mlx/default_model": "off"
+  }
 }

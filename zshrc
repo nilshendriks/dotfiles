@@ -336,3 +336,4 @@ export PATH="$HOME/Projects/cli-tools/blender-export-glb:$PATH"
 if [[ -f "$HOME/.local/bin/env" ]]; then
 	. "$HOME/.local/bin/env"
 fi
+export PATH="$HOME/.local/bin:$PATH"

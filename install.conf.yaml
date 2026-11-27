@@ -6,8 +6,8 @@
 - clean: ["~"]
 
 - create:
-  - ~/Sites
-  - ~/.pi
+    - ~/Sites
+    - ~/.pi
 
 - link:
     ~/.zprofile:
@@ -26,3 +26,4 @@
     "~/Library/Screen Savers/ghostty.saver": ~/dotfiles/screensavers/ghostty.saver
     ~/.config/herdr/config.toml: ~/dotfiles/herdr/config.toml
     ~/.pi/agent: ~/dotfiles/pi-agent
+    ~/.config/rex: ~/dotfiles/rex

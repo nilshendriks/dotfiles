@@ -19,6 +19,8 @@ font-feature = "calt, liga, dlig"
 
 # theme
 theme = tokyonight night
+# theme = Django Reborn Again
+# theme = Matrix
 
 window-theme = dark
 window-width = 80

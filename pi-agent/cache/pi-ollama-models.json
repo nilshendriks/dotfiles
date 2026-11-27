@@ -1,0 +1,20 @@
+[
+  {
+    "id": "llama3.1:8b",
+    "name": "Llama3.1 8B (Ollama)",
+    "tools": true,
+    "vision": false,
+    "reasoning": false,
+    "contextWindow": 131072,
+    "maxTokens": 8192
+  },
+  {
+    "id": "mistral:latest",
+    "name": "Mistral LATEST (Ollama)",
+    "tools": true,
+    "vision": false,
+    "reasoning": false,
+    "contextWindow": 32768,
+    "maxTokens": 8192
+  }
+]

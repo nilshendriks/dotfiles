@@ -75,16 +75,36 @@
           "cost_per_1m_out_cached": 0.0
         }
       ]
+    },
+    "mlx": {
+      "type": "openai-compat",
+      "name": "MLX Local",
+      "base_url": "http://127.0.0.1:8080/v1",
+      "api_key": "mlx-local",
+      "models": [
+        {
+          "id": "default_model",
+          "name": "Qwen 3.5 9B MLX",
+          "context_window": 32768,
+          "default_max_tokens": 4096,
+          "can_reason": false,
+          "supports_attachments": false,
+          "cost_per_1m_in": 0.0,
+          "cost_per_1m_in_cached": 0.0,
+          "cost_per_1m_out": 0.0,
+          "cost_per_1m_out_cached": 0.0
+        }
+      ]
     }
   },
   "models": {
     "large": {
-      "provider": "lmstudio",
-      "model": "google/gemma-4-e4b"
+      "provider": "mlx",
+      "model": "default_model"
     },
     "small": {
-      "provider": "lmstudio",
-      "model": "google/gemma-4-e4b"
+      "provider": "mlx",
+      "model": "default_model"
     }
   }
 }

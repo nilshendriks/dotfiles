@@ -26,6 +26,40 @@
           "name": "Gemma 4 4B"
         }
       ]
+    },
+    "ollama": {
+      "baseUrl": "http://localhost:11434/v1",
+      "api": "openai-completions",
+      "apiKey": "ollama",
+      "compat": {
+        "supportsDeveloperRole": false,
+        "supportsReasoningEffort": false
+      },
+      "models": [
+        {
+          "id": "mistral:latest",
+          "name": "Mistral"
+        },
+        {
+          "id": "llama3.1:8b",
+          "name": "Llama 3.1 8B"
+        }
+      ]
+    },
+    "mlx": {
+      "baseUrl": "http://127.0.0.1:8080/v1",
+      "api": "openai-completions",
+      "apiKey": "mlx-local",
+      "compat": {
+        "supportsDeveloperRole": false,
+        "supportsReasoningEffort": false
+      },
+      "models": [
+        {
+          "id": "default_model",
+          "name": "Qwen 3.5 9B MLX"
+        }
+      ]
     }
   }
 }
