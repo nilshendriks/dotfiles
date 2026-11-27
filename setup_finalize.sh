@@ -31,6 +31,13 @@ if command -v herdr &>/dev/null; then
     fi
 fi
 
+# Rex (beta) – no Homebrew cask yet, so it has to be installed by hand
+if [[ -d "/Applications/Rex.app" ]]; then
+    printf "  \033[32m✔\033[0m Rex installed (/Applications/Rex.app)\n"
+else
+    TODOS+=("Install Rex (beta) by hand – download it via the Rex beta Discord")
+fi
+
 # 4. Karabiner Engine Initialization Check
 if ! pgrep -x "Karabiner-Menu" >/dev/null && ! pgrep -x "Karabiner-NotificationWindow" >/dev/null; then
     open -a "Karabiner-Elements"
