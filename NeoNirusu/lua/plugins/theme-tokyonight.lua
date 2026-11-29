@@ -9,6 +9,8 @@ return {
         },
         config = function()
             require("tokyonight").setup({
+                style = "night", -- used when the terminal is dark
+                light_style = "day", -- used when the terminal is light
                 transparent = true, -- Enable this to disable setting the background color
                 -- terminal_colors = true, -- Configure the colors used when opening a `:terminal` in Neovim
                 styles = {
@@ -30,7 +32,8 @@ return {
                 -- end,
             })
             -- load the colorscheme here
-            vim.cmd([[colorscheme tokyonight-night]])
+            -- plain "tokyonight" follows vim.o.background, which Neovim detects from the terminal
+            vim.cmd([[colorscheme tokyonight]])
         end,
     },
 }
