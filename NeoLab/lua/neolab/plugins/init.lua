@@ -1,11 +1,10 @@
 -- All plugins are declared here, in one vim.pack.add call
-local plugins = {}
+vim.pack.add({
+  "https://github.com/folke/tokyonight.nvim",
+})
 
-if #plugins > 0 then
-  vim.pack.add(plugins)
-end
-
--- One file per plugin group, e.g. require("neolab.plugins.ui")
+-- One file per plugin group
+require("neolab.plugins.colorscheme")
 
 -- Plugin keymaps last
 require("neolab.plugins.keymaps")
