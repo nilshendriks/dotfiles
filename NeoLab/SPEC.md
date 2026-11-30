@@ -85,6 +85,7 @@ This file is the source of truth. The agent writes the Lua; I describe what I wa
 - 5.5 Pairs: mini.pairs with defaults.
 - 5.6 Formatting: conform.nvim — format on save with timeout and LSP fallback; per-filetype formatter chains (prettierd → prettier for web, stylua for Lua, shfmt for shell); a toggle command (`:FormatToggle`). oxfmt only when the project has its own `.oxfmtrc.json` (like craftzdog), otherwise prettierd → prettier.
 - 5.7 LSP keymaps: Neovim built-ins (`grn` rename, `gra` code actions, `grr` references, `gri` implementation, `grt` type definition, `K` hover) + `gd` definition, `gD` declaration, `<C-k>` signature (insert), `<leader>lf` format, `<leader>lr` rename file (updating imports), `<leader>li` LSP info. (`<leader>c` is taken by 1.8.)
+- 5.8 Surround: mini.surround with NeoNirusu keys — `sa` add, `sd` delete, `sr` replace, `sf` / `sF` find, `sh` highlight, `sn` lines to search; `t` works on HTML tags (`saiwt`, `sdt`, `srtt`).
 
 ## 6. Git
 
@@ -110,7 +111,6 @@ Decide after using NeoLab for a while. Built-in / craftzdog alternatives in brac
 
 - Explorer sidebar (oil float instead)
 - Harpoon (built-in file marks `mA` / `'A`, or the buffer picker)
-- mini.surround `sa` / `sd` / `sr` (no built-in)
 - trouble (quickfix list `:copen`, diagnostics picker `<leader>sd`)
 - Session restore (`:mksession` by hand)
 - Smart find on `<leader><space>` (snacks `smart` picker, one-line change)
@@ -126,7 +126,7 @@ Decide after using NeoLab for a while. Built-in / craftzdog alternatives in brac
 | 2.1 – 2.7 | done |
 | 3.1 – 3.2 | done |
 | 4.1 – 4.2 | done |
-| 5.1 – 5.7 | done |
+| 5.1 – 5.8 | done |
 | 6.1 – 6.6 | done |
 | 7.1 | done (none) |
 | 8.1 – 8.2 | done |

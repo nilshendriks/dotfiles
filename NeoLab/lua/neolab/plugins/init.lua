@@ -35,6 +35,7 @@ vim.pack.add({
     version = vim.version.range("1.*"),
   },
   "https://github.com/nvim-mini/mini.pairs",
+  "https://github.com/nvim-mini/mini.surround",
   "https://github.com/stevearc/conform.nvim",
   "https://github.com/lewis6991/gitsigns.nvim",
   "https://github.com/nvim-mini/mini.diff",
@@ -50,6 +51,7 @@ require("neolab.plugins.explorer")
 require("neolab.plugins.syntax")
 require("neolab.plugins.lsp")
 require("neolab.plugins.completion")
+require("neolab.plugins.editing")
 require("neolab.plugins.formatting")
 require("neolab.plugins.git")
 
