@@ -1,0 +1,1 @@
+-- Workarounds for upstream bugs and quirks

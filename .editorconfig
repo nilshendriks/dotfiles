@@ -1,18 +1,21 @@
-
 root = true
 
 [*]
 indent_style = space
-indent_size = 4
+indent_size = 2
 end_of_line = lf
 charset = utf-8
 trim_trailing_whitespace = true
 insert_final_newline = true
 max_line_length = 80
 
-# Languages / formats that conventionally or technically require 2 spaces
-[*.{js,jsx,ts,tsx,css,scss,less,json,jsonc,json5,yml,yaml,md,mdx,markdown,liquid}]
-indent_size = 2
+# Languages whose own style guides use 4 spaces
+[*.{py,php}]
+indent_size = 4
+
+# Tabs required (make) or enforced by the formatter (gofmt)
+[{Makefile,*.go}]
+indent_style = tab
 
 [*.{md,markdown,mdx}]
 trim_trailing_whitespace = false

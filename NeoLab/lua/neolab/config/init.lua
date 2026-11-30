@@ -1,0 +1,5 @@
+require("neolab.config.options")
+require("neolab.config.keymaps")
+require("neolab.config.autocmds")
+require("neolab.config.commands")
+require("neolab.config.workarounds")

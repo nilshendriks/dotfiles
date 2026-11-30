@@ -45,7 +45,7 @@ This file is the source of truth. The agent writes the Lua; I describe what I wa
     - `config/` — `options`, `keymaps`, `autocmds`, `commands`, `workarounds`
     - `plugins/` — `init.lua` declares all plugins in **one** `vim.pack.add` call, then loads one file per plugin group; plugin keymaps in a separate file loaded last
   - Per-server LSP overrides in `after/lsp/<server>.lua`.
-  - Lua: tab indentation, default stylua formatting.
+  - Lua: 2-space indentation, formatted with stylua (settings come from `.editorconfig`).
   - Keep the existing README.md.
 - 1.2 Leader and basics: Space as leader, `\` as local leader. Mouse **OPEN** (craftzdog: off). System clipboard. 2-space indents. Hyphens count as part of a word.
 - 1.3 Buffer look: hybrid (relative + absolute) line numbers, cursor line, scroll margins, sign column always on, one global statusline, rounded borders on floats, sensible popup sizes.
