@@ -27,4 +27,9 @@ function M.close_hidden_buffers()
   vim.notify(msg)
 end
 
+--- Tabline (see utils/tabline.lua)
+function M.tabline()
+  return require("neolab.utils.tabline").render()
+end
+
 return M

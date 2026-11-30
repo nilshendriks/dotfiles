@@ -110,7 +110,7 @@ This file is the source of truth. The agent writes the Lua; I describe what I wa
 |------|--------|
 | 0 | done |
 | 1.1 – 1.9 | done |
-| 2.1 – 2.6 | |
+| 2.1 – 2.6 | done |
 | 3.1 – 3.2 | |
 | 4.1 – 4.2 | |
 | 5.1 – 5.7 | |

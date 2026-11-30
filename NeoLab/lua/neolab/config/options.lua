@@ -81,3 +81,7 @@ require("vim._core.ui2").enable({
     },
   },
 })
+
+-- Tabline: custom, only shown with 2+ tabs
+opt.showtabline = 1
+opt.tabline = "%!v:lua.require'neolab.utils'.tabline()"
