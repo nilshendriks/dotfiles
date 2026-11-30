@@ -1,0 +1,119 @@
+# NeoLab — spec
+
+A modern Neovim (0.12+) config: built-in features first, plugins only when they clearly add value.
+Inspired by craftzdog's "Effective Neovim setup for agentic coding towards 2027"
+(https://www.devas.life/effective-neovim-setup-for-agentic-coding-towards-2027/), rewritten for my own setup.
+
+This file is the source of truth. The agent writes the Lua; I describe what I want and why.
+
+---
+
+## How to work with this spec (rules for the agent)
+
+- Implement **only the step I name** (e.g. "do step 1.3"). Add nothing beyond it.
+- Read the whole spec first, but only change what the named step asks for.
+- After a step, run light checks only:
+  - `NVIM_APPNAME=NeoLab nvim --headless +qa` starts without errors
+  - new keymaps exist (`:verbose map <key>`)
+- Don't build test projects and don't try to drive the UI. I check the behavior myself after `:restart`.
+- Don't touch other configs in my dotfiles (NeoNirusu, Rex, etc.).
+- When a step is done: tell me what changed and which files, then stop. I review the diff and commit.
+- If something in a step is unclear or marked **OPEN**, ask me instead of guessing.
+
+## Context
+
+- Config lives in `~/dotfiles/NeoLab`, linked to `~/.config/NeoLab` by Dotbot.
+- Started with `NVIM_APPNAME=NeoLab nvim` (alias `nl`). My daily config is NeoNirusu (`nn`, also `$EDITOR`) — leave it alone.
+- macOS (Apple Silicon), zsh, terminal is Rex. Agent runs in a separate Rex tab, so `:restart` in Neovim doesn't kill it.
+- Font: JetBrainsMono Nerd Font.
+
+---
+
+## 0. Prerequisites (check only, don't install anything without asking)
+
+- 0.1 Neovim 0.12 or newer (`vim.pack`, `vim.lsp.enable`, new message UI).
+- 0.2 CLI tools: git, tree-sitter CLI + C compiler, curl, tar, node/npm, ripgrep, fd, lazygit. git-delta (in Brewfile).
+- 0.3 Nerd Font installed (JetBrainsMono Nerd Font — already in Brewfile).
+- 0.4 Plugin lock file (`nvim-pack-lock.json`): **commit it** (Neovim's recommendation; craftzdog ignores it).
+
+## 1. Foundation
+
+- 1.1 Layout
+  - Entry: `init.lua` — enable the fast module loader (`vim.loader`), then load utils, then config, then plugins, in that order.
+  - All custom Lua under one namespace: `lua/neolab/` with
+    - `utils/` — shared helpers, exposed via `utils/init.lua`
+    - `config/` — `options`, `keymaps`, `autocmds`, `commands`, `workarounds`
+    - `plugins/` — `init.lua` declares all plugins in **one** `vim.pack.add` call, then loads one file per plugin group; plugin keymaps in a separate file loaded last
+  - Per-server LSP overrides in `after/lsp/<server>.lua`.
+  - Lua: tab indentation, default stylua formatting.
+  - Keep the existing README.md.
+- 1.2 Leader and basics: Space as leader, `\` as local leader. Mouse **OPEN** (craftzdog: off). System clipboard. 2-space indents. Hyphens count as part of a word.
+- 1.3 Buffer look: hybrid (relative + absolute) line numbers, cursor line, scroll margins, sign column always on, one global statusline, rounded borders on floats, sensible popup sizes.
+- 1.4 Search, files, undo: smart case, recursive `:find`, command-line completion with ignore rules, no swap/backup files, persistent undo, snappier timeouts.
+- 1.5 Splits and folds: new splits below and to the right; Treesitter-based folds, starting unfolded.
+- 1.6 Messages: enable the new (experimental) message UI — short messages in a corner popup, long output in a pager, floating command line.
+- 1.7 Autocmds: briefly highlight yanked text; cursor line only in the active window.
+- 1.8 Core keymaps: **OPEN** — craftzdog has non-copying delete, black-hole delete/change/paste, increment, select-all, tab management, home-row window keys (`ss`/`sv` split, `sh`/`sj`/`sk`/`sl` move), `te` new tab, Tab/Shift-Tab cycle tabs. Decide which I want, and check against my NeoNirusu habits.
+- 1.9 One keymap that closes hidden buffers, skipping unsaved ones.
+
+## 2. Look and feel
+
+- 2.1 Colorscheme: **Tokyo Night**, transparent background. Follow the terminal: `night` when dark, `day` when light (plain `colorscheme tokyonight`, `style = "night"`, `light_style = "day"`) — same as NeoNirusu.
+- 2.2 Icons: mini.icons, also standing in for the nvim-web-devicons API.
+- 2.3 Tabline: custom, no plugin. Only shown with 2+ tabs; styled tabs, truncation, unsaved marker.
+- 2.4 Statusline: lualine — mode, branch, project root, filetype, macro recording, diagnostics, git counts, progress, position.
+- 2.5 Window labels: incline.nvim — filename in each window's corner, hidden when the cursor is near it.
+- 2.6 snacks.nvim: notifier, indent guides, status column, word highlighting. Smooth scroll off.
+
+## 3. Navigating
+
+- 3.1 Picker (snacks): files (incl. hidden), live grep, resume last picker, buffers, diagnostics, notifications, git hunks. Keys **OPEN** — craftzdog uses `;f` `;r` `;;` `\\` `;e` `;n` `;h`; check against my NeoNirusu keys.
+- 3.2 File explorer: oil.nvim replaces netrw; opens as a centered float with preview, simple navigation keys (craftzdog: `sf`).
+
+## 4. Syntax
+
+- 4.1 Treesitter (main branch): a fixed list of parsers — **OPEN:** my languages (at least html, css, js, ts, tsx, json, lua, markdown, python, php, astro, mdx?). Enable highlight + indent per filetype when a parser exists. Rebuild parsers when plugins update (`PackChanged`).
+- 4.2 Small highlights: todo-comments; nvim-highlight-colors for color literals, with LSP document colors off to avoid doubles.
+
+## 5. Code smarts
+
+- 5.1 Language servers via Mason + mason-tool-installer, no auto-updates. **OPEN:** my server list (at least lua_ls, vtsls, css, html, eslint?, tailwind?, python?). Add file-rename support to all servers.
+- 5.2 Diagnostics: underlined, not updated while typing, sorted by severity, inline messages, gutter icons.
+- 5.3 Per-server settings: one file per server in `after/lsp/`.
+- 5.4 Completion: blink.cmp with LSP capabilities, auto-brackets, colored menu items, ghost text off, command-line completion.
+- 5.5 Pairs: mini.pairs with defaults.
+- 5.6 Formatting: conform.nvim — format on save with timeout and LSP fallback; per-filetype formatter chains (prettierd → prettier for web, stylua for Lua, shfmt for shell); a toggle command. **OPEN:** oxfmt — I have an `oxfmt` config in my dotfiles; use it when a project has its own oxfmt config (like craftzdog)?
+- 5.7 LSP keymaps: definition, declaration, type definition, references, implementation, hover, signature, code actions, rename symbol, rename file (updating imports), format, LSP info.
+
+## 6. Git
+
+- 6.1 gitsigns: signs, blame, stage hunks, open old versions of a file.
+- 6.2 Diff overlay: mini.diff — **OPEN:** craftzdog uses his own fork (`craftzdog/mini.diff`, branch `feat/grouping`) to group changes into hunks; use the fork or the official one?
+- 6.3 Diff view: codediff.nvim — side-by-side diffs, file history, compact mode.
+- 6.4 lazygit in a float (via snacks), theme synced; key to open a selected file in the window it came from.
+- 6.5 gitlinker: command to copy a GitHub URL for the current line or selection.
+
+## 7. AI
+
+- 7.1 **OPEN:** craftzdog uses copilot.lua (auto-trigger, also in Markdown). In NeoNirusu I have copilot.lua and neocodeium. Which one here — or none, since I mostly use agents?
+
+## 8. Agentic coding
+
+- 8.1 Copy paths: keys to copy the current file path, relative or absolute, with `#L<line>` (craftzdog: `<leader>yf` / `<leader>yp`).
+- 8.2 Helpers: in visual mode, copy the selection as a Markdown code block annotated with filename and line numbers. **OPEN:** craftzdog formats it for Inkdrop; I want it for pasting into Claude Code. Also: a key that opens `package.json` in a large float (`<leader>j`).
+
+---
+
+## Progress
+
+| Step | Status |
+|------|--------|
+| 0 | done |
+| 1.1 – 1.9 | |
+| 2.1 – 2.6 | |
+| 3.1 – 3.2 | |
+| 4.1 – 4.2 | |
+| 5.1 – 5.7 | |
+| 6.1 – 6.5 | |
+| 7.1 | |
+| 8.1 – 8.2 | |

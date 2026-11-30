@@ -267,7 +267,7 @@ alias rum='npm run'
 
 # z directory jumper
 # alias cd="z"
-eval "$(zoxide init zsh --cmd cd)"
+# zoxide init lives under Shell Integrations
 
 # Change directory and update kitty tab title
 # function cd() {
@@ -289,7 +289,12 @@ setopt hist_find_no_dups
 
 # Shell Integrations
 eval "$(fzf --zsh)"
-eval "$(zoxide init zsh)"
+# zoxide: skipped in Claude Code shells (its non-interactive commands never run
+# the zoxide hook, so the zoxide `cd` prints a doctor warning on every call)
+if [[ -z $CLAUDECODE ]]; then
+	eval "$(zoxide init zsh --cmd cd)"
+	eval "$(zoxide init zsh)"
+fi
 
 # Syntax Highlighting (must be at the end)
 source ~/dotfiles/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
