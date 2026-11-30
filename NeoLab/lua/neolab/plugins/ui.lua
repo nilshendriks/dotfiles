@@ -66,4 +66,5 @@ require("which-key").add({
   { "<leader>g", group = "git" },
   { "<leader>l", group = "lsp" },
   { "<leader>s", group = "search" },
+  { "<leader>y", group = "copy for agents" },
 })

@@ -102,7 +102,7 @@ This file is the source of truth. The agent writes the Lua; I describe what I wa
 ## 8. Agentic coding
 
 - 8.1 Copy paths: keys to copy the current file path, relative or absolute, with `#L<line>` (craftzdog: `<leader>yf` / `<leader>yp`).
-- 8.2 Helpers: in visual mode, copy the selection as a Markdown code block annotated with filename and line numbers. **OPEN:** craftzdog formats it for Inkdrop; I want it for pasting into Claude Code. Also: a key that opens `package.json` in a large float (`<leader>j`).
+- 8.2 Helpers: in visual mode, `<leader>yc` copies the selection as a Markdown code block for pasting into Claude Code: a `path#Lstart-Lend` line (relative to the project root), then a fenced block with the language. `<leader>j` opens the nearest `package.json` in a large float.
 
 ## Parked — NeoNirusu things not (yet) in NeoLab
 
@@ -127,6 +127,6 @@ Decide after using NeoLab for a while. Built-in / craftzdog alternatives in brac
 | 3.1 – 3.2 | done |
 | 4.1 – 4.2 | done |
 | 5.1 – 5.7 | done |
-| 6.1 – 6.5 | done |
+| 6.1 – 6.6 | done |
 | 7.1 | done (none) |
-| 8.1 – 8.2 | |
+| 8.1 – 8.2 | done |

@@ -65,3 +65,14 @@ map("x", "<", "<gv", { desc = "Outdent (keep selection)" })
 
 -- Save
 map({ "n", "i" }, "<C-s>", "<Cmd>write<CR>", { desc = "Save file" })
+
+-- Agentic coding: copy paths and code for pasting into Claude Code
+local agent = require("neolab.utils").agent
+map({ "n", "x" }, "<leader>yf", function()
+  agent.copy_path(false)
+end, { desc = "Copy relative path + line(s)" })
+map({ "n", "x" }, "<leader>yp", function()
+  agent.copy_path(true)
+end, { desc = "Copy absolute path + line(s)" })
+map("x", "<leader>yc", agent.copy_code_block, { desc = "Copy as code block" })
+map("n", "<leader>j", agent.open_package_json, { desc = "Open package.json" })

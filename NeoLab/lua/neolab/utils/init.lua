@@ -56,6 +56,9 @@ function M.open_blamed_version()
   require("gitsigns").show(sha .. ":%")
 end
 
+--- Agentic coding helpers (see utils/agent.lua)
+M.agent = require("neolab.utils.agent")
+
 --- Lazygit helpers (see utils/lazygit.lua)
 M.lazygit = require("neolab.utils.lazygit")
 
