@@ -72,7 +72,7 @@ This file is the source of truth. The agent writes the Lua; I describe what I wa
 
 ## 4. Syntax
 
-- 4.1 Treesitter (main branch): a fixed list of parsers — **OPEN:** my languages (at least html, css, js, ts, tsx, json, lua, markdown, python, php, astro, mdx?). Enable highlight + indent per filetype when a parser exists. Rebuild parsers when plugins update (`PackChanged`).
+- 4.1 Treesitter (main branch): a fixed list of parsers — core (html, css, js, ts, tsx, json, lua, markdown, python, php, astro) + helpers, styles & data (scss, yaml, toml, xml; jsonc uses the json parser), git & config files, templates (twig, liquid, vue, svelte). MDX highlighted with the markdown parser (no plugin). Enable highlight + indent per filetype when a parser exists. Rebuild parsers when plugins update (`PackChanged`).
 - 4.2 Small highlights: todo-comments; nvim-highlight-colors for color literals, with LSP document colors off to avoid doubles.
 
 ## 5. Code smarts
@@ -112,7 +112,7 @@ This file is the source of truth. The agent writes the Lua; I describe what I wa
 | 1.1 – 1.9 | done |
 | 2.1 – 2.6 | done |
 | 3.1 – 3.2 | done |
-| 4.1 – 4.2 | |
+| 4.1 – 4.2 | done |
 | 5.1 – 5.7 | |
 | 6.1 – 6.5 | |
 | 7.1 | |
