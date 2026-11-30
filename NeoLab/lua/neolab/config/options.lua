@@ -67,3 +67,17 @@ opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 opt.foldtext = ""
 opt.foldlevel = 99
 opt.foldlevelstart = 99
+
+-- Messages: new (experimental) message UI
+-- Short messages in a corner popup, list output (:ls, :map, …) and
+-- shell output in the pager, command line floats (no reserved line)
+opt.cmdheight = 0
+require("vim._core.ui2").enable({
+  msg = {
+    target = "msg",
+    targets = {
+      list_cmd = "pager",
+      shell_out = "pager",
+    },
+  },
+})
