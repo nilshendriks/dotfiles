@@ -39,6 +39,9 @@ map("n", "<C-l>", "<C-w>l", { desc = "Move to right window" })
 -- Buffers
 map("n", "<Tab>", "<Cmd>bnext<CR>", { desc = "Next buffer" })
 map("n", "<S-Tab>", "<Cmd>bprevious<CR>", { desc = "Previous buffer" })
+map("n", "<leader>bo", function()
+  require("neolab.utils").close_hidden_buffers()
+end, { desc = "Close hidden buffers (skip unsaved)" })
 
 -- Keep the cursor centered when jumping
 map("n", "n", "nzzzv", { desc = "Next search result (centered)" })

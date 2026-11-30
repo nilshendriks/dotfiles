@@ -54,7 +54,7 @@ This file is the source of truth. The agent writes the Lua; I describe what I wa
 - 1.6 Messages: enable the new (experimental) message UI — short messages in a corner popup, long output in a pager, floating command line.
 - 1.7 Autocmds: briefly highlight yanked text; cursor line only in the active window.
 - 1.8 Core keymaps: from craftzdog — `x` without copying, `<leader>d/D/c/C` black-hole delete/change, `<leader>p/P` paste last yank, `+`/`-` increment/decrement, `Ctrl-a` select all. From NeoNirusu — `Ctrl-h/j/k/l` window moves, Tab/Shift-Tab cycle buffers, centered `n`/`N`/`Ctrl-d`/`Ctrl-u`, Esc clears search, visual `J`/`K` move lines, `>`/`<` keep selection, `Ctrl-s` saves. Not taken: craftzdog's `s`-window keys, `te`, Tab for tabs.
-- 1.9 One keymap that closes hidden buffers, skipping unsaved ones.
+- 1.9 One keymap that closes hidden buffers, skipping unsaved ones: `<leader>bo` (craftzdog uses `<leader>bd`, but that closes the current buffer in NeoNirusu).
 
 ## 2. Look and feel
 
@@ -109,7 +109,7 @@ This file is the source of truth. The agent writes the Lua; I describe what I wa
 | Step | Status |
 |------|--------|
 | 0 | done |
-| 1.1 – 1.9 | |
+| 1.1 – 1.9 | done |
 | 2.1 – 2.6 | |
 | 3.1 – 3.2 | |
 | 4.1 – 4.2 | |
