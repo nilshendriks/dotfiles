@@ -20,6 +20,7 @@ opt.scrolloff = 8
 opt.sidescrolloff = 8
 opt.signcolumn = "yes"
 opt.laststatus = 3
+opt.fillchars:append({ eob = " " }) -- no ~ after the end of a buffer
 
 -- Floats and popups
 opt.winborder = "rounded"

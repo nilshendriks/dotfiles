@@ -48,7 +48,7 @@ This file is the source of truth. The agent writes the Lua; I describe what I wa
   - Lua: 2-space indentation, formatted with stylua (settings come from `.editorconfig`).
   - Keep the existing README.md.
 - 1.2 Leader and basics: Space as leader, `\` as local leader. Mouse on (craftzdog: off). System clipboard. 2-space indents. Hyphens count as part of a word.
-- 1.3 Buffer look: hybrid (relative + absolute) line numbers, cursor line, scroll margins, sign column always on, one global statusline, rounded borders on floats, sensible popup sizes.
+- 1.3 Buffer look: hybrid (relative + absolute) line numbers, cursor line, scroll margins, sign column always on, no `~` after the end of a buffer, one global statusline, rounded borders on floats, sensible popup sizes.
 - 1.4 Search, files, undo: smart case, recursive `:find`, command-line completion with ignore rules, no swap/backup files, persistent undo, snappier timeouts.
 - 1.5 Splits and folds: new splits below and to the right; Treesitter-based folds, starting unfolded.
 - 1.6 Messages: enable the new (experimental) message UI — short messages in a corner popup, long output in a pager, floating command line.
