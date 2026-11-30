@@ -67,8 +67,8 @@ This file is the source of truth. The agent writes the Lua; I describe what I wa
 
 ## 3. Navigating
 
-- 3.1 Picker (snacks): files (incl. hidden), live grep, resume last picker, buffers, diagnostics, notifications, git hunks. Keys **OPEN** — craftzdog uses `;f` `;r` `;;` `\\` `;e` `;n` `;h`; check against my NeoNirusu keys.
-- 3.2 File explorer: oil.nvim replaces netrw; opens as a centered float with preview, simple navigation keys (craftzdog: `sf`).
+- 3.1 Picker (snacks): files (incl. hidden), live grep, resume last picker, buffers, diagnostics, notifications, git hunks. Keys from NeoNirusu: `<leader>ff` / `<leader><space>` files, `<leader>/` grep, `<leader>sR` resume, `<leader>,` buffers, `<leader>sd` diagnostics, `<leader>n` notifications, `<leader>gd` git hunks (craftzdog's `;` keys not taken).
+- 3.2 File explorer: oil.nvim replaces netrw; opens as a centered float with preview, simple navigation keys; opened with `<leader>e` like NeoNirusu (craftzdog: `sf`).
 
 ## 4. Syntax
 
@@ -111,7 +111,7 @@ This file is the source of truth. The agent writes the Lua; I describe what I wa
 | 0 | done |
 | 1.1 – 1.9 | done |
 | 2.1 – 2.6 | done |
-| 3.1 – 3.2 | |
+| 3.1 – 3.2 | done |
 | 4.1 – 4.2 | |
 | 5.1 – 5.7 | |
 | 6.1 – 6.5 | |
