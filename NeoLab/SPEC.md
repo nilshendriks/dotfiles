@@ -97,7 +97,7 @@ This file is the source of truth. The agent writes the Lua; I describe what I wa
 
 ## 7. AI
 
-- 7.1 **OPEN:** craftzdog uses copilot.lua (auto-trigger, also in Markdown). In NeoNirusu I have copilot.lua and neocodeium. Which one here — or none, since I mostly use agents?
+- 7.1 No inline AI suggestions — I mostly use agents (Claude Code). (craftzdog: copilot.lua; NeoNirusu: neocodeium.) Can be added later.
 
 ## 8. Agentic coding
 
@@ -128,5 +128,5 @@ Decide after using NeoLab for a while. Built-in / craftzdog alternatives in brac
 | 4.1 – 4.2 | done |
 | 5.1 – 5.7 | done |
 | 6.1 – 6.5 | done |
-| 7.1 | |
+| 7.1 | done (none) |
 | 8.1 – 8.2 | |
