@@ -31,3 +31,30 @@ end, { desc = "Git hunks" })
 map("n", "<leader>e", function()
   require("oil").open_float(nil, { preview = {} })
 end, { desc = "File explorer" })
+
+-- LSP (Neovim built-ins: grn rename, gra code actions, grr references,
+-- gri implementation, grt type definition, K hover; <C-k> signature via blink)
+vim.api.nvim_create_autocmd("LspAttach", {
+  group = vim.api.nvim_create_augroup("neolab_lsp_keymaps", { clear = true }),
+  callback = function(ev)
+    map(
+      "n",
+      "gd",
+      vim.lsp.buf.definition,
+      { buffer = ev.buf, desc = "Go to definition" }
+    )
+    map(
+      "n",
+      "gD",
+      vim.lsp.buf.declaration,
+      { buffer = ev.buf, desc = "Go to declaration" }
+    )
+  end,
+})
+map({ "n", "x" }, "<leader>lf", function()
+  require("conform").format({ async = true })
+end, { desc = "Format" })
+map("n", "<leader>lr", function()
+  Snacks.rename.rename_file()
+end, { desc = "Rename file (update imports)" })
+map("n", "<leader>li", "<Cmd>checkhealth vim.lsp<CR>", { desc = "LSP info" })

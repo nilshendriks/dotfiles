@@ -26,6 +26,15 @@ vim.pack.add({
   },
   "https://github.com/folke/todo-comments.nvim",
   "https://github.com/brenoprata10/nvim-highlight-colors",
+  "https://github.com/neovim/nvim-lspconfig",
+  "https://github.com/mason-org/mason.nvim",
+  "https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim",
+  {
+    src = "https://github.com/saghen/blink.cmp",
+    version = vim.version.range("1.*"),
+  },
+  "https://github.com/nvim-mini/mini.pairs",
+  "https://github.com/stevearc/conform.nvim",
 })
 
 -- One file per plugin group
@@ -34,6 +43,9 @@ require("neolab.plugins.ui")
 require("neolab.plugins.snacks")
 require("neolab.plugins.explorer")
 require("neolab.plugins.syntax")
+require("neolab.plugins.lsp")
+require("neolab.plugins.completion")
+require("neolab.plugins.formatting")
 
 -- Plugin keymaps last
 require("neolab.plugins.keymaps")

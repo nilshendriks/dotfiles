@@ -77,13 +77,13 @@ This file is the source of truth. The agent writes the Lua; I describe what I wa
 
 ## 5. Code smarts
 
-- 5.1 Language servers via Mason + mason-tool-installer, no auto-updates. **OPEN:** my server list (at least lua_ls, vtsls, css, html, eslint?, tailwind?, python?). Add file-rename support to all servers.
+- 5.1 Language servers via Mason + mason-tool-installer, no auto-updates: lua_ls, vtsls, cssls, html, basedpyright, eslint, tailwindcss, astro, intelephense, emmet_language_server, shopify_theme_ls (only when the Shopify CLI is installed). Add file-rename support to all servers.
 - 5.2 Diagnostics: underlined, not updated while typing, sorted by severity, inline messages, gutter icons.
 - 5.3 Per-server settings: one file per server in `after/lsp/`.
 - 5.4 Completion: blink.cmp with LSP capabilities, auto-brackets, colored menu items, ghost text off, command-line completion.
 - 5.5 Pairs: mini.pairs with defaults.
-- 5.6 Formatting: conform.nvim — format on save with timeout and LSP fallback; per-filetype formatter chains (prettierd → prettier for web, stylua for Lua, shfmt for shell); a toggle command. **OPEN:** oxfmt — I have an `oxfmt` config in my dotfiles; use it when a project has its own oxfmt config (like craftzdog)?
-- 5.7 LSP keymaps: definition, declaration, type definition, references, implementation, hover, signature, code actions, rename symbol, rename file (updating imports), format, LSP info.
+- 5.6 Formatting: conform.nvim — format on save with timeout and LSP fallback; per-filetype formatter chains (prettierd → prettier for web, stylua for Lua, shfmt for shell); a toggle command (`:FormatToggle`). oxfmt only when the project has its own `.oxfmtrc.json` (like craftzdog), otherwise prettierd → prettier.
+- 5.7 LSP keymaps: Neovim built-ins (`grn` rename, `gra` code actions, `grr` references, `gri` implementation, `grt` type definition, `K` hover) + `gd` definition, `gD` declaration, `<C-k>` signature (insert), `<leader>lf` format, `<leader>lr` rename file (updating imports), `<leader>li` LSP info. (`<leader>c` is taken by 1.8.)
 
 ## 6. Git
 
@@ -113,7 +113,7 @@ This file is the source of truth. The agent writes the Lua; I describe what I wa
 | 2.1 – 2.6 | done |
 | 3.1 – 3.2 | done |
 | 4.1 – 4.2 | done |
-| 5.1 – 5.7 | |
+| 5.1 – 5.7 | done |
 | 6.1 – 6.5 | |
 | 7.1 | |
 | 8.1 – 8.2 | |
