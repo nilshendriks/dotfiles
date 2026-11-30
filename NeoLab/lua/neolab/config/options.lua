@@ -56,3 +56,14 @@ opt.undofile = true
 -- Timeouts
 opt.updatetime = 250
 opt.timeoutlen = 300
+
+-- Splits
+opt.splitbelow = true
+opt.splitright = true
+
+-- Folds: Treesitter-based, start unfolded
+opt.foldmethod = "expr"
+opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+opt.foldtext = ""
+opt.foldlevel = 99
+opt.foldlevelstart = 99
