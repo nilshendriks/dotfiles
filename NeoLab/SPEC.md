@@ -53,7 +53,7 @@ This file is the source of truth. The agent writes the Lua; I describe what I wa
 - 1.5 Splits and folds: new splits below and to the right; Treesitter-based folds, starting unfolded.
 - 1.6 Messages: enable the new (experimental) message UI — short messages in a corner popup, long output in a pager, floating command line.
 - 1.7 Autocmds: briefly highlight yanked text; cursor line only in the active window.
-- 1.8 Core keymaps: **OPEN** — craftzdog has non-copying delete, black-hole delete/change/paste, increment, select-all, tab management, home-row window keys (`ss`/`sv` split, `sh`/`sj`/`sk`/`sl` move), `te` new tab, Tab/Shift-Tab cycle tabs. Decide which I want, and check against my NeoNirusu habits.
+- 1.8 Core keymaps: from craftzdog — `x` without copying, `<leader>d/D/c/C` black-hole delete/change, `<leader>p/P` paste last yank, `+`/`-` increment/decrement, `Ctrl-a` select all. From NeoNirusu — `Ctrl-h/j/k/l` window moves, Tab/Shift-Tab cycle buffers, centered `n`/`N`/`Ctrl-d`/`Ctrl-u`, Esc clears search, visual `J`/`K` move lines, `>`/`<` keep selection, `Ctrl-s` saves. Not taken: craftzdog's `s`-window keys, `te`, Tab for tabs.
 - 1.9 One keymap that closes hidden buffers, skipping unsaved ones.
 
 ## 2. Look and feel
