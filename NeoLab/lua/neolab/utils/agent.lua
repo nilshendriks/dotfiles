@@ -55,6 +55,21 @@ function M.copy_path(absolute)
   leave_visual(visual)
 end
 
+--- Copy the file name, or the path (relative or absolute) without line number.
+---@param what "name"|"relative"|"absolute"
+function M.copy_file(what)
+  local buf = vim.api.nvim_get_current_buf()
+  local file = vim.api.nvim_buf_get_name(buf)
+  if file == "" then
+    vim.notify("Buffer has no file", vim.log.levels.WARN)
+    return
+  end
+  local text = what == "name" and vim.fs.basename(file)
+    or what == "relative" and (vim.fs.relpath(project_root(buf), file) or file)
+    or file
+  copy(text, text)
+end
+
 --- Copy the selected lines as a Markdown code block, preceded by
 --- `path#Lstart-Lend` (path relative to the project root).
 function M.copy_code_block()

@@ -75,6 +75,7 @@ This file is the source of truth. The agent writes the Lua; I describe what I wa
 
 - 4.1 Treesitter (main branch): a fixed list of parsers — core (html, css, js, ts, tsx, json, lua, markdown, python, php, astro) + helpers, styles & data (scss, yaml, toml, xml; jsonc uses the json parser), git & config files, templates (twig, liquid, vue, svelte). MDX highlighted with the markdown parser (no plugin). Enable highlight + indent per filetype when a parser exists. Rebuild parsers when plugins update (`PackChanged`).
 - 4.2 Small highlights: todo-comments; nvim-highlight-colors for color literals, with LSP document colors off to avoid doubles.
+- 4.3 Incremental selection (like NeoNirusu): Enter starts and grows the selection to the surrounding code block, Backspace shrinks it. Uses Neovim's built-in `an` / `in` (Treesitter, LSP fallback), no plugin. Enter keeps its normal behavior in special buffers (quickfix, help).
 
 ## 5. Code smarts
 
@@ -102,7 +103,7 @@ This file is the source of truth. The agent writes the Lua; I describe what I wa
 
 ## 8. Agentic coding
 
-- 8.1 Copy paths: keys to copy the current file path, relative or absolute, with `#L<line>` (craftzdog: `<leader>yf` / `<leader>yp`).
+- 8.1 Copy paths: keys to copy the current file path, relative or absolute, with `#L<line>` (craftzdog: `<leader>yf` / `<leader>yp`). Also without line number: `<leader>yn` file name, `<leader>yr` relative path, `<leader>ya` absolute path.
 - 8.2 Helpers: in visual mode, `<leader>yc` copies the selection as a Markdown code block for pasting into Claude Code: a `path#Lstart-Lend` line (relative to the project root), then a fenced block with the language. `<leader>j` opens the nearest `package.json` in a large float.
 
 ## Parked — NeoNirusu things not (yet) in NeoLab
@@ -125,7 +126,7 @@ Decide after using NeoLab for a while. Built-in / craftzdog alternatives in brac
 | 1.1 – 1.9 | done |
 | 2.1 – 2.7 | done |
 | 3.1 – 3.2 | done |
-| 4.1 – 4.2 | done |
+| 4.1 – 4.3 | done |
 | 5.1 – 5.8 | done |
 | 6.1 – 6.6 | done |
 | 7.1 | done (none) |

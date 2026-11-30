@@ -63,6 +63,20 @@ map("x", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up", silent = true })
 map("x", ">", ">gv", { desc = "Indent (keep selection)" })
 map("x", "<", "<gv", { desc = "Outdent (keep selection)" })
 
+-- Incremental selection (built-in an / in: Treesitter, falls back to LSP)
+-- Enter starts and grows the selection, Backspace shrinks it
+map("n", "<CR>", function()
+  if vim.bo.buftype ~= "" then
+    -- quickfix, help, …: keep Enter's normal behavior
+    vim.api.nvim_feedkeys(vim.keycode("<CR>"), "n", false)
+    return
+  end
+  vim.api.nvim_feedkeys("v", "n", false)
+  vim.api.nvim_feedkeys("an", "m", false)
+end, { desc = "Start selection (code block)" })
+map("x", "<CR>", "an", { remap = true, desc = "Grow selection" })
+map("x", "<BS>", "in", { remap = true, desc = "Shrink selection" })
+
 -- Save
 map({ "n", "i" }, "<C-s>", "<Cmd>write<CR>", { desc = "Save file" })
 
@@ -74,5 +88,14 @@ end, { desc = "Copy relative path + line(s)" })
 map({ "n", "x" }, "<leader>yp", function()
   agent.copy_path(true)
 end, { desc = "Copy absolute path + line(s)" })
+map("n", "<leader>yn", function()
+  agent.copy_file("name")
+end, { desc = "Copy file name" })
+map("n", "<leader>yr", function()
+  agent.copy_file("relative")
+end, { desc = "Copy relative path" })
+map("n", "<leader>ya", function()
+  agent.copy_file("absolute")
+end, { desc = "Copy absolute path" })
 map("x", "<leader>yc", agent.copy_code_block, { desc = "Copy as code block" })
 map("n", "<leader>j", agent.open_package_json, { desc = "Open package.json" })
