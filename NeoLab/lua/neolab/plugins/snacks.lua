@@ -1,4 +1,4 @@
--- snacks.nvim: dashboard, notifier, indent guides, status column, word highlighting, picker
+-- snacks.nvim: dashboard, notifier, indent guides, status column, word highlighting, picker, lazygit
 -- Dashboard header (every line the same width, so it stays aligned)
 local header = table.concat({
   "███╗   ██╗███████╗ ██████╗ ██╗      █████╗ ██████╗ ",
@@ -24,6 +24,21 @@ require("snacks").setup({
   statuscolumn = { enabled = true },
   words = { enabled = true },
   scroll = { enabled = false },
+  lazygit = {
+    -- syncs lazygit's colors with the colorscheme
+    configure = true,
+    config = {
+      os = {
+        edit = require("neolab.utils").lazygit.edit_command(),
+        editAtLine = require("neolab.utils").lazygit.edit_command({
+          at_line = true,
+        }),
+      },
+    },
+    theme = {
+      activeBorderColor = { fg = "WarningMsg", bold = true },
+    },
+  },
   picker = {
     enabled = true,
     sources = {

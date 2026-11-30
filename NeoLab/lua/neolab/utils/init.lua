@@ -27,6 +27,38 @@ function M.close_hidden_buffers()
   vim.notify(msg)
 end
 
+--- Open the version of this file from the commit that last changed the
+--- current line (from git blame), in a new tab.
+function M.open_blamed_version()
+  local file = vim.api.nvim_buf_get_name(0)
+  local line = vim.api.nvim_win_get_cursor(0)[1]
+  local out = vim.fn.systemlist({
+    "git",
+    "-C",
+    vim.fs.dirname(file),
+    "blame",
+    "--porcelain",
+    "-L",
+    line .. "," .. line,
+    "--",
+    file,
+  })
+  local sha = vim.v.shell_error == 0 and out[1] and out[1]:match("^(%x+) ")
+  if not sha then
+    vim.notify("Not in a git repository", vim.log.levels.WARN)
+    return
+  end
+  if sha:match("^0+$") then
+    vim.notify("Line not committed yet", vim.log.levels.WARN)
+    return
+  end
+  vim.cmd("tab split")
+  require("gitsigns").show(sha .. ":%")
+end
+
+--- Lazygit helpers (see utils/lazygit.lua)
+M.lazygit = require("neolab.utils.lazygit")
+
 --- Tabline (see utils/tabline.lua)
 function M.tabline()
   return require("neolab.utils.tabline").render()

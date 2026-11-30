@@ -89,10 +89,11 @@ This file is the source of truth. The agent writes the Lua; I describe what I wa
 ## 6. Git
 
 - 6.1 gitsigns: signs, blame, stage hunks, open old versions of a file.
-- 6.2 Diff overlay: mini.diff — **OPEN:** craftzdog uses his own fork (`craftzdog/mini.diff`, branch `feat/grouping`) to group changes into hunks; use the fork or the official one?
+- 6.2 Diff overlay: mini.diff, official version (not craftzdog's `feat/grouping` fork); `]c` / `[c` next/previous change.
 - 6.3 Diff view: codediff.nvim — side-by-side diffs, file history, compact mode.
 - 6.4 lazygit in a float (via snacks), theme synced; key to open a selected file in the window it came from.
 - 6.5 gitlinker: command to copy a GitHub URL for the current line or selection.
+- 6.6 Git keys: `<leader>gg` lazygit, `<leader>gb` / `<leader>gB` blame line/file, `<leader>gs` / `<leader>gh` stage file/hunk, `<leader>go` old version, `<leader>gd` hunks picker, `<leader>gD` overlay, `<leader>gv` side-by-side diff, `<leader>gf` / `<leader>gl` file/repo history. (craftzdog's `<leader>d…` diff keys clash with 1.8.)
 
 ## 7. AI
 
@@ -126,6 +127,6 @@ Decide after using NeoLab for a while. Built-in / craftzdog alternatives in brac
 | 3.1 – 3.2 | done |
 | 4.1 – 4.2 | done |
 | 5.1 – 5.7 | done |
-| 6.1 – 6.5 | |
+| 6.1 – 6.5 | done |
 | 7.1 | |
 | 8.1 – 8.2 | |

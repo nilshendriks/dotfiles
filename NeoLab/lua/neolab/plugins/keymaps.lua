@@ -40,6 +40,47 @@ map("n", "<leader>?", function()
   require("which-key").show({ global = false })
 end, { desc = "Keymaps for this buffer" })
 
+-- Git
+map("n", "<leader>gg", function()
+  require("neolab.utils").lazygit.open()
+end, { desc = "Lazygit" })
+map("n", "<leader>gb", function()
+  require("gitsigns").blame_line()
+end, { desc = "Blame line" })
+map("n", "<leader>gB", function()
+  require("gitsigns").blame()
+end, { desc = "Blame file" })
+map("n", "<leader>gs", function()
+  local gs = require("gitsigns")
+  if #(gs.get_hunks() or {}) > 0 then
+    gs.stage_buffer()
+  else
+    gs.reset_buffer_index()
+  end
+end, { desc = "Stage/unstage file" })
+map("n", "<leader>gh", function()
+  require("gitsigns").stage_hunk()
+end, { desc = "Stage/unstage hunk" })
+map("n", "<leader>go", function()
+  require("neolab.utils").open_blamed_version()
+end, { desc = "Open old version (from blame)" })
+map("n", "<leader>gD", function()
+  MiniDiff.toggle_overlay()
+end, { desc = "Diff overlay" })
+map("n", "<leader>gv", "<Cmd>CodeDiff<CR>", { desc = "Side-by-side diff" })
+map(
+  "n",
+  "<leader>gf",
+  "<Cmd>CodeDiff history %<CR>",
+  { desc = "History of this file" }
+)
+map(
+  "n",
+  "<leader>gl",
+  "<Cmd>CodeDiff history<CR>",
+  { desc = "History of repo" }
+)
+
 -- File explorer (oil)
 map("n", "<leader>e", function()
   require("oil").open_float(nil, { preview = {} })

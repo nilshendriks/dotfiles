@@ -36,6 +36,10 @@ vim.pack.add({
   },
   "https://github.com/nvim-mini/mini.pairs",
   "https://github.com/stevearc/conform.nvim",
+  "https://github.com/lewis6991/gitsigns.nvim",
+  "https://github.com/nvim-mini/mini.diff",
+  "https://github.com/esmuellert/codediff.nvim",
+  "https://github.com/linrongbin16/gitlinker.nvim",
 })
 
 -- One file per plugin group
@@ -47,6 +51,7 @@ require("neolab.plugins.syntax")
 require("neolab.plugins.lsp")
 require("neolab.plugins.completion")
 require("neolab.plugins.formatting")
+require("neolab.plugins.git")
 
 -- Plugin keymaps last
 require("neolab.plugins.keymaps")
