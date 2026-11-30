@@ -1,4 +1,4 @@
--- Icons, statusline and window labels
+-- Icons, statusline, window labels, key hints
 
 -- Icons (also stands in for the nvim-web-devicons API)
 require("mini.icons").setup()
@@ -56,4 +56,14 @@ require("incline").setup({
     end
     return { { name, guifg = "#ffffff", guibg = "#009ce1" } }
   end,
+})
+
+-- Key hints: press a prefix (like <leader>) and see what follows
+require("which-key").setup({ preset = "modern" })
+require("which-key").add({
+  { "<leader>b", group = "buffers" },
+  { "<leader>f", group = "find" },
+  { "<leader>g", group = "git" },
+  { "<leader>l", group = "lsp" },
+  { "<leader>s", group = "search" },
 })

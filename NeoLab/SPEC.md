@@ -63,7 +63,8 @@ This file is the source of truth. The agent writes the Lua; I describe what I wa
 - 2.3 Tabline: custom, no plugin. Only shown with 2+ tabs; styled tabs, truncation, unsaved marker.
 - 2.4 Statusline: lualine — mode, branch, project root, filetype, macro recording, diagnostics, git counts, progress, position.
 - 2.5 Window labels: incline.nvim — filename in each window's corner, hidden when the cursor is near it.
-- 2.6 snacks.nvim: notifier, indent guides, status column, word highlighting. Smooth scroll off.
+- 2.6 snacks.nvim: dashboard (start screen with NEOLAB header, like NeoNirusu), notifier, indent guides, status column, word highlighting. Smooth scroll off. `<leader>h` / `<Home>` reopen the dashboard (like NeoNirusu).
+- 2.7 which-key (modern preset, like NeoNirusu): shows the keys that follow a prefix like `<leader>`, with group names; `<leader>?` shows this buffer's keymaps.
 
 ## 3. Navigating
 
@@ -102,6 +103,17 @@ This file is the source of truth. The agent writes the Lua; I describe what I wa
 - 8.1 Copy paths: keys to copy the current file path, relative or absolute, with `#L<line>` (craftzdog: `<leader>yf` / `<leader>yp`).
 - 8.2 Helpers: in visual mode, copy the selection as a Markdown code block annotated with filename and line numbers. **OPEN:** craftzdog formats it for Inkdrop; I want it for pasting into Claude Code. Also: a key that opens `package.json` in a large float (`<leader>j`).
 
+## Parked — NeoNirusu things not (yet) in NeoLab
+
+Decide after using NeoLab for a while. Built-in / craftzdog alternatives in brackets.
+
+- Explorer sidebar (oil float instead)
+- Harpoon (built-in file marks `mA` / `'A`, or the buffer picker)
+- mini.surround `sa` / `sd` / `sr` (no built-in)
+- trouble (quickfix list `:copen`, diagnostics picker `<leader>sd`)
+- Session restore (`:mksession` by hand)
+- Smart find on `<leader><space>` (snacks `smart` picker, one-line change)
+
 ---
 
 ## Progress
@@ -110,7 +122,7 @@ This file is the source of truth. The agent writes the Lua; I describe what I wa
 |------|--------|
 | 0 | done |
 | 1.1 – 1.9 | done |
-| 2.1 – 2.6 | done |
+| 2.1 – 2.7 | done |
 | 3.1 – 3.2 | done |
 | 4.1 – 4.2 | done |
 | 5.1 – 5.7 | done |
