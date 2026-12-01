@@ -12,3 +12,12 @@ Host airbook
     HostName henk-airbook.tailddc0ad.ts.net
     User nilshendriks
     IdentityFile ~/.ssh/id_ed25519
+
+Host henk-render
+  HostName 188.166.111.136
+  User root
+
+Host henk-web
+  HostName 188.166.111.136
+  User root
+  LocalForward 8766 localhost:8765

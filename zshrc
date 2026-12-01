@@ -332,6 +332,7 @@ export PATH="$HOME/.lmstudio/bin:$PATH"
 # Work-specific AI helpers
 if [[ -d "$HOME/Sites/studio-henk" ]]; then
 	# source ~/.config/zsh/git-pr-title.zsh
+	source ~/.config/zsh/clickup-to-feature-branch.zsh
 	source ~/.config/zsh/git-feature-jira.zsh
 fi
 

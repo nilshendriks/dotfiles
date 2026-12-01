@@ -6,11 +6,23 @@ rex.bind("cmd+k", "pane.send_key", { key = "ctrl+l" })
 -- Change Session moves from cmd+k to shift+cmd+k
 rex.bind("shift+cmd+k", "session.switch")
 
+-- From Herdr: alt+left/right switch tabs, alt+up/down switch sessions
+-- (alt+left/right replace Rex's word-left/right in the shell)
+rex.bind("alt+left", "client.tab.previous")
+rex.bind("alt+right", "client.tab.next")
+rex.bind("alt+up", "session.previous")
+rex.bind("alt+down", "session.next")
+
+-- ctrl+tab / ctrl+shift+tab cycle through panes (replaces Rex's next/previous tab)
+rex.bind("ctrl+tab", "pane.focus_next")
+rex.bind("ctrl+shift+tab", "pane.focus_previous")
+
 -- New Project Session…: asks for a folder and opens a session named after it,
 -- with my standard tabs, all starting in that folder.
-local project_tabs = { "zsh", "code", "git", "todo", "ai" }
--- pane names that differ from their tab name (others use the tab name)
-local project_pane_names = { code = "nvim" }
+local project_tabs = { "code", "git", "dev-server", "zsh" }
+-- tabs with more than one pane, side by side, left to right
+-- (any other tab has one pane, named after the tab)
+local project_tab_panes = { code = { "ai", "nvim" } }
 
 rex.action{
   name        = "project_session",
@@ -45,24 +57,46 @@ rex.action{
 
     -- add the tabs one by one, each with its name
     local first_window
+    -- make sure the project has a TODO.md (an existing one is left untouched)
+    local todo, terr = rex.exec({ "/bin/sh", "-c", '[ -e "$1" ] || : > "$1"', "sh", dir .. "/TODO.md" })
+    if todo == nil or not todo.ok then
+      error("Could not create TODO.md: " .. tostring(terr or todo.stderr), 0)
+    end
+
+    -- a shell pane in the project folder; the "nvim" pane opens TODO.md in my
+    -- nvim setup (same as the zsh alias nn) and drops back to a shell when you quit it
+    local function pane(pane_name)
+      local options = { cwd = dir }
+      if pane_name == "nvim" then
+        options.command     = { "/bin/sh", "-c",
+          'NVIM_APPNAME=NeoNirusu nvim TODO.md; exec "${SHELL:-/bin/zsh}" -l' }
+        options.interactive = true   -- read ~/.zshrc so nvim sees the usual environment
+      end
+      return rex.layout.block{ flavor = "com.superlogical.terminal.shell", options = options }
+    end
+
     for _, name in ipairs(project_tabs) do
+      local panes = project_tab_panes[name] or { name }
+      local layout = pane(panes[1])
+      if #panes == 2 then
+        layout = rex.layout.horizontal(0.5, pane(panes[1]), pane(panes[2]))
+      end
       local w, werr = rex.session.new_window{
         session_id   = s.session_id,
         window_label = name,
         focus        = false,
-        layout       = rex.layout.block{
-          flavor  = "com.superlogical.terminal.shell",
-          options = { cwd = dir },
-        },
+        layout       = layout,
       }
       if werr ~= nil then error(werr, 0) end
       first_window = first_window or w.window_id
-      -- give the pane the same name as its tab (shown in the pane header)
-      rex.session.set_block_label{
-        session_id = s.session_id,
-        block_id   = w.block_ids[1],
-        label      = project_pane_names[name] or name,
-      }
+      -- name each pane (shown in the pane header)
+      for i, block_id in ipairs(w.block_ids) do
+        rex.session.set_block_label{
+          session_id = s.session_id,
+          block_id   = block_id,
+          label      = panes[i] or name,
+        }
+      end
     end
 
     -- open on the first tab, and switch the app to the new session
