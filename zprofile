@@ -28,9 +28,6 @@ fi
 # Set default path to ensure user binaries are included first
 export PATH="$HOME/bin:$PATH"
 
-# Include global npm binaries
-export PATH="$PATH:$HOME/.npm-global/bin"
-
 # n for node
 export PATH="$PATH:$N_PREFIX/bin"
 # try this one when there are conflicting node paths
