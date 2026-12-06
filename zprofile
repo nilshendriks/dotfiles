@@ -8,10 +8,6 @@ else
   eval "$(/usr/local/bin/brew shellenv)"
 fi
 
-# Setting PATH for Python 3.14
-# The original version is saved in .zprofile.pysave
-PATH="/Library/Frameworks/Python.framework/Versions/3.14/bin:${PATH}"
-export PATH
 export PATH="/opt/homebrew/bin:$PATH"
 
 # n for node
@@ -44,6 +40,9 @@ export PATH="$PATH:$N_PREFIX/bin"
 
 eval "$(/opt/homebrew/bin/brew shellenv)"
 export PATH="/usr/local/bin:$PATH"
+
+# Homebrew Python 3.14 (python, python3, pip). Project packages go in a venv (uv).
+export PATH="/opt/homebrew/opt/python@3.14/libexec/bin:$PATH"
 
 # PHP 8.3
 export PATH="/opt/homebrew/opt/php@8.3/bin:$PATH"

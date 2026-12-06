@@ -15,6 +15,9 @@ brew "fd"
 # brew "taskwarrior-tui"
 brew "php@8.3"
 brew "ruby"
+brew "python@3.14"
+brew "uv"                # Python projects: venvs and packages
+brew "ruff"
 brew "fastfetch"
 
 # Image tools for conversion & optimization
