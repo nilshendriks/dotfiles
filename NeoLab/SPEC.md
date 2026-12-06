@@ -113,8 +113,9 @@ Decide after using NeoLab for a while. Built-in / craftzdog alternatives in brac
 - Explorer sidebar (oil float instead)
 - Harpoon (built-in file marks `mA` / `'A`, or the buffer picker)
 - trouble (quickfix list `:copen`, diagnostics picker `<leader>sd`)
-- Session restore (`:mksession` by hand)
 - Smart find on `<leader><space>` (snacks `smart` picker, one-line change)
+
+Decided against: session restore. Rex keeps Neovim running, and after a reboot I just start it fresh.
 
 ---
 
