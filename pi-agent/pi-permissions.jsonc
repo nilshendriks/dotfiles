@@ -16,8 +16,7 @@
   "bash": {
     "git status": "allow",
     "git diff*": "allow",
-    "git log*": "allow",
-    "tuxedo *": "allow"
+    "git log*": "allow"
   },
   "special": {
     "doom_loop": "deny"

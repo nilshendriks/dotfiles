@@ -248,13 +248,6 @@ export NVIM_APPNAME='NeoNirusu'
 # Machine-specific env vars (not in git)
 [[ -f ~/.env.local ]] && source ~/.env.local
 
-# Tuxedo Task Manager Configuration
-export TODO_DIR="$HOME/dotfiles/tuxedo"
-export TODO_FILE="$TODO_DIR/todo.txt"
-export DONE_FILE="$TODO_DIR/done.txt"
-
-alias tux="tuxedo ~/dotfiles/tuxedo/todo.txt"
-
 # Work-specific AI helpers
 if [[ -d "$HOME/Sites/studio-henk" ]]; then
 	# source ~/.config/zsh/git-pr-title.zsh

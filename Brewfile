@@ -42,10 +42,6 @@ brew "charmbracelet/tap/crush"
 brew "glow"
 brew "charmbracelet/tap/wishlist"
 
-# TUI Task Manager
-brew "tuxedo"
-
-
 # Casks (Applications)
 # cask "google-chrome"
 # cask "alfred"
