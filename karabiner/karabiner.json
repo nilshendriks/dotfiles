@@ -37,6 +37,22 @@
                         ]
                     },
                     {
+                        "description": "Hyper (Ctrl+Alt+Cmd) + , → Rex quick terminal",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "comma",
+                                    "modifiers": {
+                                        "mandatory": ["left_control", "left_alt", "left_command"],
+                                        "optional": ["any"]
+                                    }
+                                },
+                                "to": [{ "shell_command": "'/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex' do client.quick_terminal.toggle" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
                         "description": "Change Caps Lock to Hyper (Ctrl+Alt+Cmd)",
                         "manipulators": [
                             {
