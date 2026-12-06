@@ -30,3 +30,8 @@ Last synced: 2026-12-06
 - [ ] Check typescript.nvim (archived, probably skip)
 - [ ] Plugin ideas: HTML preview, close-buffers.nvim, pomodoro, toggle word
 - [ ] Learn: swap "" to '' on a line, jump to end of { / block
+
+## rex
+
+- [ ] Put the rex CLI on PATH outside Rex terminals
+  - It lives inside the Rex app bundle; Rex only adds it to PATH in its own terminals
