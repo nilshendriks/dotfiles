@@ -38,9 +38,6 @@ export PATH="/opt/homebrew/opt/python@3.13/libexec/bin:$PATH"
 # Include global npm binaries
 export PATH="$PATH:$HOME/.npm-global/bin"
 
-# Add Visual Studio Code (code)
-export PATH="$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
-
 # n for node
 export PATH="$PATH:$N_PREFIX/bin"
 # try this one when there are conflicting node paths
@@ -57,10 +54,6 @@ export PATH="/opt/homebrew/opt/php@8.3/sbin:$PATH"
 
 # Homebrew Ruby
 export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
-
-# ruby gems?
-export GEM_BIN_PATH="$(gem env gemdir)/bin"
-export PATH="$GEM_BIN_PATH:$PATH"
 
 # node modules
 export PATH="./node_modules/.bin:$PATH"
@@ -88,9 +81,6 @@ export PATH="$PATH:$HOME/go/bin"
 
 # transcribe-cli
 export PATH="$HOME/Projects/transcribe-cli/bin:$PATH"
-
-# ghostty-projects layout tool
-export PATH="$HOME/dev/sh/ghostty-projects:$PATH"
 
 # Added by LM Studio CLI tool (lms)
 export PATH="$HOME/.lmstudio/bin:$PATH"
