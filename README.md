@@ -2,6 +2,6 @@
 
 ## On new machine
 
-- xcodetools -> git
-- git / GitHub / dot files repo: git clone https://github.com/nilshendriks/dotfiles.git
-- run install command: /dotfiles ./install 
+- Xcode Command Line Tools (gives you git): `xcode-select --install`
+- Clone the repo: `git clone https://github.com/nilshendriks/dotfiles.git ~/dotfiles`
+- Run the installer: `cd ~/dotfiles && ./install`

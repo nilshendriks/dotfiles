@@ -1,36 +1,42 @@
 # AGENTS.md
 
 ## Overview
-This repository is a personal dotfiles setup managed by Dotbot. The root `install` script runs the Dotbot submodule with `install.conf.yaml`.
+Personal macOS dotfiles, managed by Dotbot. The root `install` script links
+everything with Dotbot (`install.conf.yaml`), then runs the setup scripts.
 
 ## Essential commands
-- Install / bootstrap dotfiles: `./install`
-- Homebrew bundle (used by install): `./setup_homebrew.sh`
-- Node setup (uses `n` and installs global npm packages): `./setup_node.sh`
-- SSH setup (creates `~/.ssh/id_ed25519` if missing): `./setup_ssh.sh`
-- Finalization step: `./setup_finalize.sh`
+- Install / bootstrap everything: `./install`
+- Homebrew + `brew bundle --upgrade` from `Brewfile`: `./setup_homebrew.sh`
+- Node via `n` plus global npm packages: `./setup_node.sh`
+- SSH key (creates `~/.ssh/id_ed25519` if missing): `./setup_ssh.sh`
+- Finalize (Rex check, window App Shortcuts, Karabiner): `./setup_finalize.sh`
+
+## What `./install` does, in order
+1. Dotbot: create dirs, link configs (see `install.conf.yaml`).
+2. `setup_homebrew.sh`, `setup_node.sh`, `setup_ssh.sh`, `setup_finalize.sh`.
+3. Starts Karabiner if it isn't running.
+4. LM Studio: installs the `lms` CLI if missing, loads the Qwen model, starts
+   the local server on port 1234.
 
 ## Repository layout
-- `install` / `install.conf.yaml`: Dotbot entrypoint + configuration.
-- `zshrc`, `zshenv`, `zprofile`: shell setup and PATH configuration.
-- `karabiner/`, `ghostty/`, `popclip/`: app configs.
-- `wezterm.lua`: WezTerm terminal config (workspaces, keybindings, theme).
-- Neovim configs:
-  - `NeoNirusu/` — primary config (alias `nn`); `LazyVim` cloned to `~/.config/LazyVim` (alias `nvim-lazy`).
-- `dotbot/`: Dotbot submodule (Python project with its own tooling).
+- Shell: `zprofile` (all PATH setup), `zshrc` (interactive shell), `zshenv`
+  (`exists()` helper), `zsh/plugins/`.
+- Terminal: Rex (`rex/init.lua`, linked to `~/.config/rex`); Ghostty
+  (`ghostty/config`) as a backup.
+- Neovim:
+  - `NeoLab/` — new config for Neovim 0.12+ (`vim.pack`), alias `nl`.
+  - `NeoNirusu/` — lazy.nvim config, alias `nn`.
+- Keyboard: `karabiner/` (caps lock → hyper, hyper+t Rex, hyper+, Rex quick
+  terminal). Window tiling on hyper+F/H/L is set as App Shortcuts in
+  `setup_finalize.sh`.
+- Other app configs: `popclip/`, `crush/`, `pi-agent/`, `ssh_config`,
+  `gitconfig`, `.editorconfig`, `screensavers/`, `images/wallpapers/`.
+- Python: Homebrew `python@3.14`; projects use `uv` venvs.
+- `dotbot/`: Dotbot submodule.
 
-## Install behavior and gotchas
-- `install.conf.yaml` runs several shell steps in order, including cloning the LazyVim starter repo into `~/.config/LazyVim` if missing.
-- The config creates and links many directories under `~/.config`, `~/Library`, and `~/Pictures`.
-- `setup_homebrew.sh` installs Homebrew if missing and runs `brew bundle --verbose` (uses `Brewfile`).
-- `setup_node.sh` uses `n` and installs global npm packages (see file for list).
+## Conventions
+- Shell scripts are mostly zsh and use `exists()` from `zshenv`.
+- Commits go on a branch (e.g. `chore/cleanup`); don't push unless asked.
 
 ## Dotbot submodule (development)
-From `dotbot/DEVELOPMENT.md`:
-- Tests: `hatch test`
-- Type checking: `hatch run types:check`
-- Formatting/lint: `hatch fmt` (or `hatch fmt --check`)
-
-## Conventions and patterns
-- Shell scripts are mostly `zsh` and use helper `exists()` from `zshenv`.
-- Neovim configs follow LazyVim/Kickstart-style structure and use `require("config.*")` modules.
+From `dotbot/DEVELOPMENT.md`: `hatch test`, `hatch run types:check`, `hatch fmt`.

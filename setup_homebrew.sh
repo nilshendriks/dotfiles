@@ -29,7 +29,6 @@ fi
 
 # 4. SILENT TRUST: Redirect the tap confirmation noise to the void
 brew trust charmbracelet/tap >/dev/null 2>&1 || true
-brew trust shopify/shopify >/dev/null 2>&1 || true
 
 # 5. CONTEXT-AWARE STREAMING: Run the bundle, but filter out the administrative noise.
 # If an application actually downloads, installs, or errors out, it will stream live.
