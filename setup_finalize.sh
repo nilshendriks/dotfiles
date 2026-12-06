@@ -38,6 +38,15 @@ else
     TODOS+=("Install Rex (beta) by hand – download it via the Rex beta Discord")
 fi
 
+# Window tiling on hyper (ctrl+option+cmd, caps lock via Karabiner): App Shortcuts
+# for the Window menu, in every app. Karabiner can't send macOS's own fn+ctrl
+# tiling keys (its virtual keyboard has no globe key), so these are set here.
+# Apps that are already open pick them up after a restart.
+defaults write -g NSUserKeyEquivalents -dict-add "Fill" "@~^f"
+defaults write -g NSUserKeyEquivalents -dict-add "Left" "@~^h"
+defaults write -g NSUserKeyEquivalents -dict-add "Right" "@~^l"
+printf "  \033[32m✔\033[0m Window shortcuts set (hyper+F fill, hyper+H left, hyper+L right)\n"
+
 # 4. Karabiner Engine Initialization Check
 if ! pgrep -x "Karabiner-Menu" >/dev/null && ! pgrep -x "Karabiner-NotificationWindow" >/dev/null; then
     open -a "Karabiner-Elements"
