@@ -113,3 +113,61 @@ rex.action{
     return { session_id = s.session_id }
   end,
 }
+
+-- Pull Dotfiles: git pull in ~/dotfiles (fast-forward only), then reload this
+-- config so changes to it apply right away. Command palette only, no key.
+rex.action{
+  name        = "pull_dotfiles",
+  title       = "Pull Dotfiles",
+  description = "git pull ~/dotfiles and reload the Rex config",
+  keywords    = "dotfiles git pull update sync",
+  run         = function(ctx, args)
+    -- Rex has no notification API yet, so show a macOS notification
+    local function notify(message)
+      rex.exec({ "osascript", "-e", "on run argv",
+        "-e", "display notification (item 1 of argv) with title \"Dotfiles\"",
+        "-e", "end run", message })
+    end
+
+    local r, err = rex.exec({ "git", "pull", "--ff-only" },
+      { cwd = os.getenv("HOME") .. "/dotfiles", timeout = 20 })
+    if r == nil or not r.ok then
+      local msg = r and r.stderr or tostring(err)
+      notify("Pull failed: " .. msg)
+      error(msg, 0)
+    end
+    if r.stdout:find("Already up to date") then
+      notify("Already up to date")
+    else
+      notify("Updated")
+    end
+    -- an action can't reload the config it runs from, so ask the rex CLI to
+    -- reload it in the background, just after this action finishes
+    local rex_cli = "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex"
+    rex.exec({ "/bin/sh", "-c", '(sleep 1; "$0" config reload) >/dev/null 2>&1 &', rex_cli })
+    return r.stdout
+  end,
+}
+
+-- Git: New Branch…: asks for a name and types `git switch -c <name>` at the
+-- focused terminal's prompt (alt+cmd+b, or the command palette)
+rex.action{
+  name  = "new_branch",
+  title = "Git: New Branch…",
+  run   = function(ctx, args)
+    local name, why = rex.ui.input{
+      title       = "New branch",
+      placeholder = "feature/…",
+      value       = "feature/",
+      confirm     = "Create branch",
+    }
+    if name == nil then return end
+
+    -- Type the command at the focused terminal's prompt.
+    rex.block.call("com.superlogical.terminal", "write", {
+      data = "git switch -c " .. name .. "\r",
+    })
+  end,
+}
+
+rex.bind("alt+cmd+b", "new_branch")
