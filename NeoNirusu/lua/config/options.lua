@@ -51,8 +51,8 @@ vim.opt.writebackup = false
 vim.opt.swapfile = false
 vim.opt.undofile = true
 
--- Non-blocking clipboard for Herdr / SSH
-if os.getenv("SSH_TTY") or os.getenv("HERDR_ENV") then
+-- Non-blocking clipboard over SSH
+if os.getenv("SSH_TTY") then
     vim.g.clipboard = {
         name = "OSC 52 (Copy Only)",
         copy = {
@@ -60,7 +60,7 @@ if os.getenv("SSH_TTY") or os.getenv("HERDR_ENV") then
             ["*"] = require("vim.ui.clipboard.osc52").copy("*"),
         },
         paste = {
-            -- NEVER query the terminal for OSC 52 paste over SSH/Herdr
+            -- NEVER query the terminal for OSC 52 paste over SSH
             -- Returning an empty array prevents Neovim from locking up the TTY
             ["+"] = function()
                 if vim.fn.executable("pbpaste") == 1 then
@@ -81,7 +81,7 @@ end
 vim.opt.clipboard:append("unnamedplus")
 
 -- Fast, local-friendly clipboard config
--- if os.getenv("SSH_TTY") or os.getenv("HERDR_ENV") then
+-- if os.getenv("SSH_TTY") then
 --     vim.g.clipboard = {
 --         name = "OSC 52 (Copy) + Native (Paste)",
 --         copy = {

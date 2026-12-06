@@ -20,17 +20,6 @@ TODOS=()
 #     TODOS+=("Create ~/.env.local from template and add credentials (e.g. SHOPIFY_ADMIN_TOKEN)")
 # fi
 
-# AUTOMATION FIX: Check for Herdr Background Engine
-if command -v herdr &>/dev/null; then
-    # Look through active brew services to see if it is already flagged as started
-    if brew services list 2>/dev/null | grep -qE "herdr[[:space:]]+started"; then
-        printf "  \033[32m✔\033[0m Herdr persistent background session daemon active.\n"
-    else
-        printf "  🚀 \033[1;33mInitializing Herdr background launch engine...\033[0m\n"
-        brew services start herdr >/dev/null 2>&1 || true
-    fi
-fi
-
 # Rex (beta) – no Homebrew cask yet, so it has to be installed by hand
 if [[ -d "/Applications/Rex.app" ]]; then
     printf "  \033[32m✔\033[0m Rex installed (/Applications/Rex.app)\n"

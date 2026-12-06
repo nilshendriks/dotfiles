@@ -47,7 +47,6 @@ brew "charmbracelet/tap/wishlist"
 brew "tuxedo"
 
 # TUI TMUX alternative
-brew "herdr"
 
 # Casks (Applications)
 # cask "google-chrome"

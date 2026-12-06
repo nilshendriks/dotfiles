@@ -14,4 +14,3 @@ x 2026-08-10 2026-08-08 component that needs internet needs guard if connection.
 2026-08-10 mobile menu in popover, dialog? +nilshendriks.com
 2026-08-11 research ascii animations for the web +nilshendriks.com
 2026-08-12 try scrambler text effect thingy for prompt stuff? +nilshendriks.com
-2026-11-27 once fully on Rex: remove herdr (Brewfile, brew service in setup_finalize.sh, link in install.conf.yaml, herdr/ folder, herdr extension in pi-agent) +dotfiles

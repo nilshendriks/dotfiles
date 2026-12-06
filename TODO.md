@@ -9,7 +9,7 @@ Last synced: 2026-12-06
 
 ## dotfiles
 
-- [ ] Remove herdr once fully on Rex
+- [x] Remove herdr once fully on Rex
   - Brewfile, brew service in setup_finalize.sh, link in install.conf.yaml,
     herdr/ folder, herdr extension in pi-agent
 
