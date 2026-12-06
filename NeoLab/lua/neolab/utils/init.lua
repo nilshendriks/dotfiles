@@ -1,6 +1,12 @@
 -- Shared helpers, available as require("neolab.utils")
 local M = {}
 
+--- The project folder: the git root of the current file, or the cwd when the
+--- file isn't in a git repo (or there is no file).
+function M.project_root(buf)
+  return vim.fs.root(buf or 0, ".git") or vim.uv.cwd()
+end
+
 --- Delete all buffers not shown in any window, skipping unsaved ones.
 function M.close_hidden_buffers()
   local visible = {}
