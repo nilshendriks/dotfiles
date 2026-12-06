@@ -36,17 +36,11 @@ export PATH="$PATH:$N_PREFIX/bin"
 # try this one when there are conflicting node paths
 # export PATH="$N_PREFIX/bin:$PATH"
 
-# export PATH="/nix/store/0bijgrbc3m0s7vg8fgp7wbq74jd5wc17-php-with-extensions-8.2.22/bin:$PATH"
-
 eval "$(/opt/homebrew/bin/brew shellenv)"
 export PATH="/usr/local/bin:$PATH"
 
 # Homebrew Python 3.14 (python, python3, pip). Project packages go in a venv (uv).
 export PATH="/opt/homebrew/opt/python@3.14/libexec/bin:$PATH"
-
-# PHP 8.3
-export PATH="/opt/homebrew/opt/php@8.3/bin:$PATH"
-export PATH="/opt/homebrew/opt/php@8.3/sbin:$PATH"
 
 # Homebrew Ruby
 export PATH="/opt/homebrew/opt/ruby/bin:$PATH"

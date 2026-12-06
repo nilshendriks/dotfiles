@@ -13,7 +13,6 @@ brew "ripgrep"
 brew "fd"
 # brew "task"
 # brew "taskwarrior-tui"
-brew "php@8.3"
 brew "ruby"
 brew "python@3.14"
 brew "uv"                # Python projects: venvs and packages
