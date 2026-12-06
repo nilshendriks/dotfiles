@@ -11,7 +11,6 @@ brew "git-delta"
 brew "n"
 brew "ripgrep"
 brew "fd"
-brew "tmux"
 # brew "task"
 # brew "taskwarrior-tui"
 brew "php@8.3"
@@ -46,7 +45,6 @@ brew "charmbracelet/tap/wishlist"
 # TUI Task Manager
 brew "tuxedo"
 
-# TUI TMUX alternative
 
 # Casks (Applications)
 # cask "google-chrome"
