@@ -22,10 +22,6 @@ fi
 
 # 3. Target Global Packages array
 packages=(
-    json-server
-    http-server
-    trash-cli
-    @mermaid-js/mermaid-cli
     @earendil-works/pi-coding-agent
     caniuse-cmd
     netlify-cli
