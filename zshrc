@@ -209,11 +209,6 @@ alias rum='npm run'
 # alias cd="z"
 # zoxide init lives under Shell Integrations
 
-# Change directory and update kitty tab title
-# function cd() {
-#   builtin cd "$@" && kitty @ set-tab-title -m index:0 "NVIM - $(basename $(pwd))"
-# }
-
 # History Settings
 HISTSIZE=5000
 HISTFILE=~/.zsh_history
