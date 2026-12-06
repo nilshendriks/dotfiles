@@ -615,7 +615,7 @@ return {
                 Snacks.toggle.indent():map("<leader>ug")
                 Snacks.toggle.dim():map("<leader>uD")
 
-                -- Terminal / Opencode navigation mappings
+                -- Terminal navigation mappings
                 vim.api.nvim_set_keymap("t", "<Esc><Esc>", "<C-\\><C-n>", { noremap = true, silent = true }) -- double Esc exits terminal
                 vim.api.nvim_set_keymap("t", "<C-h>", "<C-\\><C-n><C-w>h", { noremap = true, silent = true }) -- jump to buffer
                 vim.api.nvim_set_keymap("n", "<C-l>", "<Cmd>wincmd w<CR>", { noremap = true, silent = true })

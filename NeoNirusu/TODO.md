@@ -52,7 +52,6 @@
   - [ ] getColorPresentations returns available color formats for a color symbol
 - [ ] write: formatter for svg, like html?
 - [ ] try removing lazydev -> vim global, new way?
-- [ ] check opencode. works with ollama?
 - [ ] astro
   - [ ] formatting
     - [ ] https://dprint.dev/
