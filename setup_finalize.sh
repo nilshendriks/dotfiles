@@ -27,6 +27,13 @@ else
     TODOS+=("Install Rex (beta) by hand – download it via the Rex beta Discord")
 fi
 
+# Python – python.org installer (not Homebrew), so it has to be installed by hand
+if [[ -x "/Library/Frameworks/Python.framework/Versions/Current/bin/python3" ]]; then
+    printf "  \033[32m✔\033[0m Python installed (python.org)\n"
+else
+    TODOS+=("Install Python by hand – download it from python.org")
+fi
+
 # Window tiling on hyper (ctrl+option+cmd, caps lock via Karabiner): App Shortcuts
 # for the Window menu, in every app. Karabiner can't send macOS's own fn+ctrl
 # tiling keys (its virtual keyboard has no globe key), so these are set here.

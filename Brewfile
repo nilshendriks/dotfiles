@@ -15,7 +15,6 @@ brew "fd"
 # brew "taskwarrior-tui"
 brew "php@8.3"
 brew "ruby"
-brew "python@3.13"
 brew "fastfetch"
 
 # Image tools for conversion & optimization

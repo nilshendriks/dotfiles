@@ -193,6 +193,9 @@ alias themepull_live='shopify theme pull --live --nodelete'
 # npm
 alias rum='npm run'
 
+# python = python.org's python3 (the only Python in use)
+alias python=python3
+
 # function nvims() {
 #   items=("default" "kickstart" "LazyVim" "NirusuVim" "HENKVim" "NirusuAstro" "NeoNirusu")
 #   config=$(printf "%s\n" "${items[@]}" | fzf --prompt=" Neovim Config  " --height=~50% --layout=reverse --border --exit-0)
