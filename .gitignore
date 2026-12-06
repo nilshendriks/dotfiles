@@ -14,3 +14,6 @@ blender/
 pi-agent/sessions/
 
 node_modules/
+
+# pi login tokens and API keys (never commit)
+pi-agent/auth.json
