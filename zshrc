@@ -168,7 +168,6 @@ alias trail='<<<${(F)path}'
 # alias tt='taskwarrior-tui'
 
 # nvim switcher
-alias nvim-lazy="NVIM_APPNAME=LazyVim nvim"
 alias nn="NVIM_APPNAME=NeoNirusu nvim"
 alias nl='NVIM_APPNAME=NeoLab nvim'
 
