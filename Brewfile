@@ -19,9 +19,12 @@ brew "python@3.14"
 brew "uv"                # Python projects: venvs and packages
 brew "ruff"
 brew "fastfetch"
+brew "tealdeer"          # `tldr`: short, example-first command help
 
 # Image tools for conversion & optimization
 brew "imagemagick"     # powerful image processing CLI (supports many formats incl. AVIF if compiled with support)
+brew "exiftool"         # read/write photo & file metadata (EXIF, dates, GPS)
+brew "libraw"           # camera RAW files: decode/inspect (dcraw_emu, raw-identify)
 
 # Aadditions for fzf-lua media previews
 
@@ -57,6 +60,7 @@ cask "popclip"
 cask "pika"
 cask "karabiner-elements"
 cask "keyclu"
+cask "tailscale-app"     # Tailscale VPN: reach your own Macs/devices from anywhere
 
 # Fonts
 cask "font-jetbrains-mono-nerd-font"
