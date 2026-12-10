@@ -24,6 +24,7 @@ brew "tealdeer"          # `tldr`: short, example-first command help
 brew "imagemagick"     # powerful image processing CLI (supports many formats incl. AVIF if compiled with support)
 brew "exiftool"         # read/write photo & file metadata (EXIF, dates, GPS)
 brew "libraw"           # camera RAW files: decode/inspect (dcraw_emu, raw-identify)
+brew "ffmpeg"           # convert, cut and record audio/video from the terminal
 
 # Aadditions for fzf-lua media previews
 
