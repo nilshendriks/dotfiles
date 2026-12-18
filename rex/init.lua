@@ -6,6 +6,10 @@ rex.bind("cmd+k", "pane.send_key", { key = "ctrl+l" })
 -- Change Session moves from cmd+k to shift+cmd+k
 rex.bind("shift+cmd+k", "session.switch")
 
+-- In the session switcher only: ctrl+j / ctrl+k move down / up (arrow keys still work)
+rex.bind("switcher/ctrl+j", "client.list.next")
+rex.bind("switcher/ctrl+k", "client.list.previous")
+
 -- From Herdr: alt+left/right switch tabs, alt+up/down switch sessions
 -- (alt+left/right replace Rex's word-left/right in the shell)
 rex.bind("alt+left", "client.tab.previous")
